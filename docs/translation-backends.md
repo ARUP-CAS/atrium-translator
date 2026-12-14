@@ -62,9 +62,10 @@ for the service. Every `CT2_*` setting: [configuration.md](configuration.md#ct2-
 | `nllb`                      | NLLB-200                 | CC BY-NC 4.0 (`nllb200`), **non-commercial** | no       | written from CTranslate2's guide, not run                     |
 
 **What to expect.**
-- A configuration error (no `CT2_MODEL_DIR`, a missing tokenizer, a compute type the device lacks) or a model that
-  loads but cannot run (on `cuda`, CTranslate2 4.x without CUDA 12's cuBLAS) stops the service at start-up and the CLI
-  before the first record, naming the fix.
+- A configuration error (no `CT2_MODEL_DIR`, or one without `model.bin`, such as the parent of the converter's
+  folder; a missing tokenizer; a compute type the device lacks) or a model that loads but cannot run (on `cuda`,
+  CTranslate2 4.x without CUDA 12's cuBLAS) stops the service at start-up and the CLI before the first record,
+  naming the fix.
 - A chunk over `CT2_MAX_INPUT_TOKENS` is re-split and translated in full (`split`); a reply at
   `CT2_MAX_DECODING_TOKENS` is degenerate, never used; a segment still degenerate after the end-of-document re-run,
   decoded with a wider beam, fails the record, as on every backend.

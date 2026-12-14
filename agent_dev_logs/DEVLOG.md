@@ -1406,3 +1406,20 @@ Documentation only; no code, test or configuration change.
 * **Checked:** the fast lane gives 1143 passed, 4 skipped on Python 3.11 (fasttext-wheel has no 3.13 wheel); ruff
   is clean.
 * **Not pushed;** the pins move after the hub merges.
+
+## 2026-12-14 — v2.1.0-beta prepared (atrium-project#77)
+
+* **Asked (the user, 12-14):** the release check before the pilot handover, and the version bump for the tag.
+* **Merged before it:** the research split, the job crate, ARÚP's answers of 13 December (atrium-project#84), all on
+  `test` with green checks; the hub's `v1` (`a27c78f`) pinned, the shared modules identical to the hub's.
+* **Changed:** `CITATION.cff` (`2.1.0-beta`; `date-released` is the tag day), `para_config.txt`, `service/openapi.json`
+  re-exported (the version only). The CONTRIBUTING `v2.1.0-beta` row: Status empty, as for a released row.
+* **Fixed (the user's cluster check of `ct2`, 12-14):** `CT2_MODEL_DIR` set to a folder holding the converted model
+  in a subfolder (`models/ct2/eurollm-1.7b-int8`) ended the CLI with CTranslate2's bare `RuntimeError` (`Unable to
+  open file 'model.bin'`). `_load_engine` now raises a `TranslationError` naming the fix and the subfolder that
+  holds a model (`_model_dir_hint`); two tests in `tests/test_ct2_backend.py`; `docs/translation-backends.md` and
+  the CONTRIBUTING row say so. Opus-MT cs→en converted into its own folder then gives 3/3 records valid against
+  AMČR 2.2 (`--xsd-strict`), and the service's `json` answer carries the paradata.
+* **Checks:** `check_version.py --tag v2.1.0-beta --require-tag` passes; the fast suite gives 1138 passed, 3 skipped
+  (with `requirements-ct2.txt`); `-m integration` 7 passed; ruff is clean.
+* **Not pushed;** the tag waits for motyc's agreement on atrium-project#77.

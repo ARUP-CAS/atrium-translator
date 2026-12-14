@@ -123,6 +123,23 @@ def _runtime_hint(device: str, error: Exception) -> str:
     return message
 
 
+def _model_dir_hint(model_dir: str, error: Exception) -> str:
+    """The message for a CT2_MODEL_DIR that CTranslate2 cannot load, with the fix."""
+    folder = Path(model_dir)
+    if (folder / "model.bin").is_file():
+        return f"CTranslate2 cannot load the model in CT2_MODEL_DIR={model_dir!r}: {error}"
+    message = (
+        f"CT2_MODEL_DIR={model_dir!r} holds no model.bin, so it is not a converted CTranslate2 model: set it to"
+        " the folder ct2-transformers-converter wrote (see docs/translation-backends.md)"
+    )
+    inside = sorted(p.parent.name for p in folder.glob("*/model.bin")) if folder.is_dir() else []
+    if len(inside) == 1:
+        message += f"; a model is in its subfolder {inside[0]}"
+    elif inside:
+        message += f"; models are in its subfolders {', '.join(inside)}"
+    return message + "."
+
+
 # Model family -> para_config.txt component carrying that model's licence.
 # Every family must map to a declared component: an undeclared name is logged as
 # "UNKNOWN" by atrium_paradata, which is not a licence anyone can comply with.
@@ -494,6 +511,11 @@ class CT2Translator:
             raise TranslationError(
                 f"CTranslate2 rejected device={self.device!r} compute_type={self.compute_type!r}: {e}"
             ) from e
+        except RuntimeError as e:
+            # A folder that is not the converter's output (its parent, say) has no model.bin, and
+            # CTranslate2 says only "Unable to open file 'model.bin' in model ...": a bare traceback
+            # instead of the fix (the release check of 2026-12-14).
+            raise TranslationError(_model_dir_hint(self.model_dir, e)) from e
         if self.family in _NMT_FAMILIES:
             self._sp = self._load_sp()
             target = self._target_sp_path()
