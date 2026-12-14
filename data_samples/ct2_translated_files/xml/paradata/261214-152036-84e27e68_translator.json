@@ -1,0 +1,178 @@
+{
+  "schema_version": "3.0",
+  "program": "translator",
+  "tool_version": "v2.1.0-beta",
+  "repository": "https://github.com/ufal/atrium-translator",
+  "runner_ref": "",
+  "docker_image": "",
+  "python_version": "3.11.4 (main, Jul 26 2023, 14:53:35) [GCC 11.3.0]",
+  "run_id": "261214-152036",
+  "run_uuid": "urn:uuid:84e27e68-01f3-4389-ab06-02feb82ee51b",
+  "run_agent": "",
+  "action_status": "completed",
+  "start_time": "2026-12-14T15:20:36.756724+00:00",
+  "end_time": "2026-12-14T15:20:37.903574+00:00",
+  "duration_seconds": 1.147,
+  "config": {
+    "source_lang": "cs",
+    "target_lang": "en",
+    "formats": "xml",
+    "output_mode": "replace",
+    "translation_backend": "ct2",
+    "xsd_url": "https://api.aiscr.cz/schema/amcr/2.2/amcr.xsd",
+    "xsd_strict": true,
+    "chunk_limit": 4000,
+    "lang_id_model": "facebook/fasttext-language-identification",
+    "ct2_model_family": "opus",
+    "ct2_model": "opus-mt-cs-en",
+    "ct2_device": "cpu",
+    "ct2_compute_type": "int8",
+    "default_source_lang": "cs",
+    "fasttext_confidence_threshold": 0.5,
+    "lang_id_min_letters": 20,
+    "lang_id_languages": [
+      "cs",
+      "en"
+    ],
+    "vocabulary_protected_terms": {
+      "C-000000102A": 0,
+      "C-L000000103": 0,
+      "C-TX-000000101": 0
+    },
+    "vocabulary_protected_terms_total": 0,
+    "xsd_validation": {
+      "valid": 3,
+      "invalid": [],
+      "strict": true
+    }
+  },
+  "parameters": {
+    "vocabulary": {
+      "name": "vocabulary.csv",
+      "sha512": "184b3b9ee06cc208e743e409a74366a334e09dd9c953a52b2b54ee9d9108076d67ae399b03399490f02bed101b0bf7ef088eb33c6504b6306eb210dbfad3e62b"
+    },
+    "xpaths_file": {
+      "name": "amcr-fields.example.txt",
+      "sha512": "42bec91d8b2c5b9ffcbf2c8831005300105389de754f9cb3df7ea601eceb06e799a4cfae1e0cc3a547a02c41dec163f5f5985753a8793b1d40b9664802e26886"
+    },
+    "xpaths": [
+      "//amcr:amcr/amcr:dokument/amcr:popis",
+      "//amcr:amcr/amcr:dokument/amcr:poznamka",
+      "//amcr:amcr/amcr:dokument/amcr:dokument_cast/amcr:neident_akce/amcr:lokalizace",
+      "//amcr:amcr/amcr:archeologicky_zaznam/amcr:akce/amcr:chranene_udaje/amcr:lokalizace_okolnosti",
+      "//amcr:amcr/amcr:archeologicky_zaznam/amcr:akce/amcr:chranene_udaje/amcr:souhrn_upresneni",
+      "//amcr:amcr/amcr:archeologicky_zaznam/amcr:dokumentacni_jednotka/amcr:komponenta/amcr:nalez_predmet/amcr:poznamka",
+      "//amcr:amcr/amcr:archeologicky_zaznam/amcr:dokumentacni_jednotka/amcr:komponenta/amcr:nalez_objekt/amcr:poznamka",
+      "//amcr:amcr/amcr:archeologicky_zaznam/amcr:lokalita/amcr:chranene_udaje/amcr:nazev",
+      "//amcr:amcr/amcr:archeologicky_zaznam/amcr:lokalita/amcr:chranene_udaje/amcr:popis",
+      "//amcr:amcr/amcr:archeologicky_zaznam/amcr:lokalita/amcr:chranene_udaje/amcr:poznamka"
+    ],
+    "translations": {
+      "C-000000102A": {
+        "source_lang": "cs",
+        "target_lang": "en",
+        "backend": "ct2",
+        "output_mode": "replace"
+      },
+      "C-L000000103": {
+        "source_lang": "cs",
+        "target_lang": "en",
+        "backend": "ct2",
+        "output_mode": "replace"
+      },
+      "C-TX-000000101": {
+        "source_lang": "cs",
+        "target_lang": "en",
+        "backend": "ct2",
+        "output_mode": "replace"
+      }
+    }
+  },
+  "inputs": [
+    {
+      "name": "metadata",
+      "sha512": "88df6b55b2712105d8a9c44302ba675cf37ad4fd547edff41d00ced48b749a8108f85677ec78a4178987d6dc6911380d285f91d04bda9eea1f506419616d12c2",
+      "media_type": "application/xml",
+      "stored": true
+    },
+    {
+      "name": "metadata",
+      "sha512": "f9b2d714477b864eb3f62dc808fcedc15a250b8dfb628daa69dd403a1d9c67719391feebca1e8f3e6753e555a1d112e17a4c08970a315fe4ccb5ee586789ec2f",
+      "media_type": "application/xml",
+      "stored": true
+    },
+    {
+      "name": "metadata",
+      "sha512": "77ccf0dfb5224cf0b063d9549c9ffa353ea79982bb49000a37c1d2ee904c3405af9c6e19e9fd4af0089240a0c78ffab88194414bc7716be68df4cae81050a7b8",
+      "media_type": "application/xml",
+      "stored": true
+    }
+  ],
+  "outputs": [
+    {
+      "name": "metadata-en",
+      "sha512": "2061d82b9f7e80f72846e9c58f79bbff508803832efaf672fd33bf01a1d46911c005fb0aec5a442c52eab738dc2e2e0640b5e1e064679981c79226f72880423c",
+      "media_type": "application/xml",
+      "stored": true
+    },
+    {
+      "name": "C-000000102A_log.csv",
+      "sha512": "6eae3227d316bfe0b9e25908d8bdc121159b6042a79b91f30ca8b822cb82557713f583a90cc80da0f78f43717d8751fe12b6068d15ec791df78f998fa49b1044",
+      "media_type": "text/csv",
+      "stored": false
+    },
+    {
+      "name": "metadata-en",
+      "sha512": "4f740907beeb45ed2bb3be36d17706a1fd591614f4c9b3dd4829e8d4c306334656f2d22ab0faf50b984093193435e9f991dda3c2f5aad682c2aca437e0a106e6",
+      "media_type": "application/xml",
+      "stored": true
+    },
+    {
+      "name": "C-L000000103_log.csv",
+      "sha512": "bd65bf56311bdb7964f321d9c4d66b92d3721187fb29df00c09b102e32714ee2cd9ad7111ffe3d81b880baace4fb5789e5e769a04655763f23e4860da8cc1216",
+      "media_type": "text/csv",
+      "stored": false
+    },
+    {
+      "name": "metadata-en",
+      "sha512": "5032903ff320ef82e014e1241ae307c5bf376f7b74ae286e78d6afb758b13a2ed3f6079780b38925ed5e401279326cbcfe853d31e10eddfd05a05c64717e1d46",
+      "media_type": "application/xml",
+      "stored": true
+    },
+    {
+      "name": "C-TX-000000101_log.csv",
+      "sha512": "3b49882a5982174558d5a683314170afd1b04a2bef610bab9df215420172845fac84ba0e03e6585c5db42f83c282b554e2eb0bd9295714e1158fb472d9ad08dc",
+      "media_type": "text/csv",
+      "stored": false
+    }
+  ],
+  "components": [
+    {
+      "name": "ctranslate2",
+      "license": "MIT",
+      "license_url": "https://opensource.org/license/mit/"
+    },
+    {
+      "name": "opus_mt",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  ],
+  "statistics": {
+    "input_files_total": 3,
+    "successfully_processed": 3,
+    "skipped_files": 0,
+    "output_counts_by_type": {
+      "xml": 3,
+      "csv": 3,
+      "json": 0
+    },
+    "performance_per_minute": {
+      "xml": 156.9517,
+      "csv": 156.9517,
+      "json": 0.0
+    }
+  },
+  "skipped_files_detail": [],
+  "limits": []
+}

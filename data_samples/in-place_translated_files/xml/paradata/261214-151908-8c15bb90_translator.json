@@ -1,18 +1,18 @@
 {
   "schema_version": "3.0",
   "program": "translator",
-  "tool_version": "v2.0.2-beta",
+  "tool_version": "v2.1.0-beta",
   "repository": "https://github.com/ufal/atrium-translator",
-  "runner_ref": "8ba1c22e801343665fe9887db9de894906706af8",
+  "runner_ref": "",
   "docker_image": "",
-  "python_version": "3.11.18 (main, Oct 26 2026, 15:28:55) [GCC 13.3.0]",
-  "run_id": "261207-102137",
-  "run_uuid": "urn:uuid:b04b1b3f-78c3-450b-ab2d-2086b49b4d6f",
+  "python_version": "3.11.4 (main, Jul 26 2023, 14:53:35) [GCC 11.3.0]",
+  "run_id": "261214-151908",
+  "run_uuid": "urn:uuid:8c15bb90-76cb-4ea5-a0c2-1fbad9cc223d",
   "run_agent": "",
   "action_status": "completed",
-  "start_time": "2026-12-07T10:21:37.930258+00:00",
-  "end_time": "2026-12-07T10:21:57.779245+00:00",
-  "duration_seconds": 19.849,
+  "start_time": "2026-12-14T15:19:08.049864+00:00",
+  "end_time": "2026-12-14T15:19:12.194895+00:00",
+  "duration_seconds": 4.145,
   "config": {
     "source_lang": "cs",
     "target_lang": "en",
@@ -20,7 +20,7 @@
     "output_mode": "replace",
     "translation_backend": "lindat",
     "xsd_url": "https://api.aiscr.cz/schema/amcr/2.2/amcr.xsd",
-    "xsd_strict": false,
+    "xsd_strict": true,
     "chunk_limit": 4000,
     "lang_id_model": "facebook/fasttext-language-identification",
     "translation_api": "https://lindat.mff.cuni.cz/services/translation/api/v2/",
@@ -37,23 +37,31 @@
     ],
     "vocabulary_protected_terms": {
       "C-000000102A": 5,
-      "C-TX-000000101": 4,
-      "C-L000000103": 4
+      "C-L000000103": 4,
+      "C-TX-000000101": 4
     },
     "vocabulary_protected_terms_total": 13,
     "lindat_degenerate_replies": {
       "C-000000102A": 0,
-      "C-TX-000000101": 0,
-      "C-L000000103": 0
+      "C-L000000103": 0,
+      "C-TX-000000101": 0
     },
     "lindat_degenerate_replies_total": 0,
     "xsd_validation": {
       "valid": 3,
       "invalid": [],
-      "strict": false
+      "strict": true
     }
   },
   "parameters": {
+    "vocabulary": {
+      "name": "vocabulary.csv",
+      "sha512": "184b3b9ee06cc208e743e409a74366a334e09dd9c953a52b2b54ee9d9108076d67ae399b03399490f02bed101b0bf7ef088eb33c6504b6306eb210dbfad3e62b"
+    },
+    "xpaths_file": {
+      "name": "amcr-fields.example.txt",
+      "sha512": "42bec91d8b2c5b9ffcbf2c8831005300105389de754f9cb3df7ea601eceb06e799a4cfae1e0cc3a547a02c41dec163f5f5985753a8793b1d40b9664802e26886"
+    },
     "xpaths": [
       "//amcr:amcr/amcr:dokument/amcr:popis",
       "//amcr:amcr/amcr:dokument/amcr:poznamka",
@@ -73,13 +81,13 @@
         "backend": "lindat",
         "output_mode": "replace"
       },
-      "C-TX-000000101": {
+      "C-L000000103": {
         "source_lang": "cs",
         "target_lang": "en",
         "backend": "lindat",
         "output_mode": "replace"
       },
-      "C-L000000103": {
+      "C-TX-000000101": {
         "source_lang": "cs",
         "target_lang": "en",
         "backend": "lindat",
@@ -89,16 +97,6 @@
   },
   "inputs": [
     {
-      "name": "vocabulary.csv",
-      "sha512": "184b3b9ee06cc208e743e409a74366a334e09dd9c953a52b2b54ee9d9108076d67ae399b03399490f02bed101b0bf7ef088eb33c6504b6306eb210dbfad3e62b",
-      "stored": false
-    },
-    {
-      "name": "amcr-fields.example.txt",
-      "sha512": "42bec91d8b2c5b9ffcbf2c8831005300105389de754f9cb3df7ea601eceb06e799a4cfae1e0cc3a547a02c41dec163f5f5985753a8793b1d40b9664802e26886",
-      "stored": false
-    },
-    {
       "name": "metadata",
       "sha512": "88df6b55b2712105d8a9c44302ba675cf37ad4fd547edff41d00ced48b749a8108f85677ec78a4178987d6dc6911380d285f91d04bda9eea1f506419616d12c2",
       "media_type": "application/xml",
@@ -106,13 +104,13 @@
     },
     {
       "name": "metadata",
-      "sha512": "77ccf0dfb5224cf0b063d9549c9ffa353ea79982bb49000a37c1d2ee904c3405af9c6e19e9fd4af0089240a0c78ffab88194414bc7716be68df4cae81050a7b8",
+      "sha512": "f9b2d714477b864eb3f62dc808fcedc15a250b8dfb628daa69dd403a1d9c67719391feebca1e8f3e6753e555a1d112e17a4c08970a315fe4ccb5ee586789ec2f",
       "media_type": "application/xml",
       "stored": true
     },
     {
       "name": "metadata",
-      "sha512": "f9b2d714477b864eb3f62dc808fcedc15a250b8dfb628daa69dd403a1d9c67719391feebca1e8f3e6753e555a1d112e17a4c08970a315fe4ccb5ee586789ec2f",
+      "sha512": "77ccf0dfb5224cf0b063d9549c9ffa353ea79982bb49000a37c1d2ee904c3405af9c6e19e9fd4af0089240a0c78ffab88194414bc7716be68df4cae81050a7b8",
       "media_type": "application/xml",
       "stored": true
     }
@@ -132,18 +130,6 @@
     },
     {
       "name": "metadata-en",
-      "sha512": "9325c243f34e1bb3be784e7d766916a73317f4f530cc5db67ed21ee23981e6cf04acc80a833e8d2e597971665675a34111d2264a205d3971bd2baa036fbab640",
-      "media_type": "application/xml",
-      "stored": true
-    },
-    {
-      "name": "C-TX-000000101_log.csv",
-      "sha512": "e9fbe05a98b86713fc9b5384fd01fdda836e1d1c5aa11daee986984f4185a1b7183022690b5c4ea938b6a8e5c8cbe2679782876d08771caec64d9ead94610976",
-      "media_type": "text/csv",
-      "stored": false
-    },
-    {
-      "name": "metadata-en",
       "sha512": "f3adac5aab03bd57b858fe48db3b95ae43a6369a22289f97c9619461074a9ae5ec08047cba64215e89b57bebcb86e13c35950070fcbb2ff930015cdb2394d2c7",
       "media_type": "application/xml",
       "stored": true
@@ -151,6 +137,18 @@
     {
       "name": "C-L000000103_log.csv",
       "sha512": "91a12c08201c2dcb720a8bfc999269184ac15de26ad50315ba63865cab5aba39ac447c8e9c9b6f6578d772f062f48b299b1cc96844040c519bb8dbf303932b07",
+      "media_type": "text/csv",
+      "stored": false
+    },
+    {
+      "name": "metadata-en",
+      "sha512": "9325c243f34e1bb3be784e7d766916a73317f4f530cc5db67ed21ee23981e6cf04acc80a833e8d2e597971665675a34111d2264a205d3971bd2baa036fbab640",
+      "media_type": "application/xml",
+      "stored": true
+    },
+    {
+      "name": "C-TX-000000101_log.csv",
+      "sha512": "e9fbe05a98b86713fc9b5384fd01fdda836e1d1c5aa11daee986984f4185a1b7183022690b5c4ea938b6a8e5c8cbe2679782876d08771caec64d9ead94610976",
       "media_type": "text/csv",
       "stored": false
     }
@@ -192,8 +190,8 @@
       "json": 0
     },
     "performance_per_minute": {
-      "xml": 9.0685,
-      "csv": 9.0685,
+      "xml": 43.4255,
+      "csv": 43.4255,
       "json": 0.0
     }
   },
