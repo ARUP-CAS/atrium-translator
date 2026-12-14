@@ -1428,3 +1428,11 @@ Documentation only; no code, test or configuration change.
   `data_samples/README.md`, the README's research list and the CONTRIBUTING row now say that `ct2_translated_files/`
   on `test` is this run; the older EuroLLM run stays on `research`. The fast suite gives 1140 passed, 3 skipped.
 * **Not pushed;** the tag waits for motyc's agreement on atrium-project#77.
+
+## 2026-12-14 — the shared modules re-vendored for docproc 1.1 (ARUP-CAS/aiscr-docs-pipeline#21, #22)
+
+* The hub's docproc 1.1 change, copied as it is: `atrium_page_selection.py` reads 1.1's routing (`forced`,
+  `atr_pages`, `select_pages(..., assembled=)`); `atrium_paradata.py`/`atrium_rocrate.py` name the ATR's docproc of
+  the forced pages `docproc-atr` (not stored); the record schema's and the service's wording of the routing.
+  `service/openapi.json` re-exported (descriptions only). No logic of this tool changes.
+* **Not pushed;** the hub pins move with the copies once the hub commit exists.
