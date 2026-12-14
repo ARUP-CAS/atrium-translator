@@ -1422,4 +1422,9 @@ Documentation only; no code, test or configuration change.
   AMČR 2.2 (`--xsd-strict`), and the service's `json` answer carries the paradata.
 * **Checks:** `check_version.py --tag v2.1.0-beta --require-tag` passes; the fast suite gives 1138 passed, 3 skipped
   (with `requirements-ct2.txt`); `-m integration` 7 passed; ruff is clean.
+* **Samples (the user, 12-14):** both runs made again on the cluster with this release's code: LINDAT in
+  `in-place_translated_files/xml/`, and the `ct2` backend with Opus-MT cs→en (int8, CPU) in
+  `ct2_translated_files/xml/`; 3/3 records valid against AMČR 2.2 with `--xsd-strict`, every field `ok`.
+  `data_samples/README.md`, the README's research list and the CONTRIBUTING row now say that `ct2_translated_files/`
+  on `test` is this run; the older EuroLLM run stays on `research`. The fast suite gives 1140 passed, 3 skipped.
 * **Not pushed;** the tag waits for motyc's agreement on atrium-project#77.

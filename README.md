@@ -145,7 +145,8 @@ What left this tool's releases in 2.1.0-beta is on the
   [sample page](https://github.com/ufal/atrium-translator/blob/research/data_samples/my_documents/sample.alto.xml), its [translation](https://github.com/ufal/atrium-translator/tree/research/data_samples/in-place_translated_files/alto)
   and `tests/test_alignment.py`.
 - **An older `ct2` sample run** (EuroLLM, [`ct2_translated_files/`](https://github.com/ufal/atrium-translator/tree/research/data_samples/ct2_translated_files/xml)).
-  The `ct2` backend itself is back in the tool (atrium-project#77, 13 December).
+  The `ct2` backend itself is back in the tool (atrium-project#77, 13 December), with a run of Opus-MT cs→en in
+  [`data_samples/ct2_translated_files/`](data_samples/ct2_translated_files/xml).
 - **The backend bake-off** (#4): [`eval/bakeoff.py`](https://github.com/ufal/atrium-translator/blob/research/eval/bakeoff.py), its
   [results](https://github.com/ufal/atrium-translator/tree/research/eval/results/issue4_bakeoff_2610) and the [evaluation page](https://github.com/ufal/atrium-translator/blob/research/docs/evaluation/backends.md);
   [`eval/langid_report.py`](https://github.com/ufal/atrium-translator/blob/research/eval/langid_report.py), a per-block language report on ALTO pages.

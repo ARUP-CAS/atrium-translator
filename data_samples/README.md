@@ -13,25 +13,30 @@ data_samples/
 │   ├── C-000000102A.xml              an invented fieldwork event, a bare <amcr:amcr> record
 │   └── C-L000000103.xml              an invented site, in an OAI-PMH envelope
 ├── vocabulary.csv                    the glossary (keyword-extract's curated list, see below)
-└── in-place_translated_files/        --output-mode replace (the default); its paradata name the version
+├── in-place_translated_files/        --output-mode replace (the default); its paradata name the version
+│   └── xml/                          the three records: <doc>_en.xml, <doc>_log.csv, paradata/
+└── ct2_translated_files/             the same job with --backend ct2: Opus-MT cs→en, run locally
     └── xml/                          the three records: <doc>_en.xml, <doc>_log.csv, paradata/
 ```
 
 On the [`research` branch](https://github.com/ufal/atrium-translator/tree/research/data_samples) since 2.1.0-beta: `my_documents/sample.alto.xml` with its ALTO
-translation (`in-place_translated_files/alto/`) and an older `ct2` run of the three records (`ct2_translated_files/`, EuroLLM,
-with paradata in the format before 2.1.0-beta). The `ct2` backend itself is on `test`; a new sample needs a converted
-model ([translation-backends.md](../docs/translation-backends.md#a-model-run-locally-ct2)).
+translation (`in-place_translated_files/alto/`) and an older `ct2` run of the three records with EuroLLM (that
+branch's `ct2_translated_files/`, with paradata in the format before 2.1.0-beta). The `ct2` run here is of
+14 December: the translator's `ct2` backend with Opus-MT cs→en converted to CTranslate2 (int8, CPU); a run of your
+own needs a converted model ([translation-backends.md](../docs/translation-backends.md#a-model-run-locally-ct2)).
 
 | Folder                           | Backend                                  | `--source_lang` | `--xsd`  | Result                                 |
 |----------------------------------|------------------------------------------|-----------------|----------|----------------------------------------|
 | `in-place_translated_files/xml`  | `lindat` (LINDAT CUBBITT)                | `cs`            | AMČR 2.2 | `XSD: 3/3 record(s) valid.`            |
+| `ct2_translated_files/xml`       | `ct2` (Opus-MT cs→en, int8, CPU)         | `cs`            | AMČR 2.2 | `XSD: 3/3 record(s) valid.`            |
 
-**The `xml` folder has the shape of AMČR's production job**: LINDAT, `replace`, `--source_lang cs`, the curated
-vocabulary, validated against AMČR 2.2, and the field list of [amcr-fields.example.txt](../amcr-fields.example.txt),
-an example: AMČR sends its own list with each job. Its paradata record the field list (`parameters.xpaths`) and the
-vocabulary terms protected; each field's `status` is in the document's `_log.csv`.
+**`in-place_translated_files/xml` has the shape of AMČR's production job**: LINDAT, `replace`, `--source_lang cs`, the
+curated vocabulary, validated against AMČR 2.2, and the field list of
+[amcr-fields.example.txt](../amcr-fields.example.txt), an example: AMČR sends its own list with each job. Its paradata
+record the field list (`parameters.xpaths`) and the vocabulary terms protected; each field's `status` is in the
+document's `_log.csv`.
 
-The folder holds, per input document:
+Each `xml` folder holds, per input document:
 
 | File                                 | Content                                                                                                                          |
 |--------------------------------------|----------------------------------------------------------------------------------------------------------------------------------|
